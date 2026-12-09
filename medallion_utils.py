@@ -120,7 +120,7 @@ def run_layer(layer):
         "rm -rf /tmp/repo",                                         # a retry reuses the VM, so clear the old clone
         f"git clone --depth 1 {REPO_URL} /tmp/repo",
         "cd /tmp/repo",
-        "pip3 install -q --break-system-packages -r requirements.txt",
+        "pip3 install -q --break-system-packages -r pipeline/requirements.txt",,
         f"cd {REPO_SUBDIR}",
         f"export STORAGE_ACCOUNT='{storage_account}'",
         f"export STORAGE_KEY='{storage_key}'",
