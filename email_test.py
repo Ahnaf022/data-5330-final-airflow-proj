@@ -16,7 +16,6 @@ with DAG(
     schedule=None,
     catchup=False,
     on_failure_callback=SmtpNotifier(
-        conn_id="smtp_default",
         from_email="chasepen08@gmail.com",
         to="chasepen08@gmail.com",
         subject="Airflow Email Test - Failure",
