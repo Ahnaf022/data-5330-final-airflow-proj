@@ -1,7 +1,7 @@
 
 from datetime import datetime
 
-from airflow.sdk import DAG
+from airflow.sdk import DAG, Variable
 from airflow.providers.standard.operators.python import PythonOperator
 from airflow.providers.smtp.notifications.smtp import SmtpNotifier
 
@@ -18,7 +18,7 @@ with DAG(
     on_failure_callback=SmtpNotifier(
         smtp_conn_id="smtp_default",
         from_email="chasepen08@gmail.com",
-        to="chasepen08@gmail.com",
+        to=Variable.get("ALERT_EMAIL"),
         subject="Airflow Email Test - Failure",
         html_content="Airflow successfully detected a test failure.",
     ),
